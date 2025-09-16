@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paw Store - Todo lo que tu mascota necesita, en un solo lugar</title>
+    <style>
+        /* Estilos básicos */
+        :root {
+            --color-primario: #00205B;
+            --color-secundario: #ff8c00;
+            --color-fondo: #f5f5f5;
+            --color-texto: #333;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--color-fondo);
+            overflow-x: hidden;
+        }
+        
+        /* Encabezado */
+        header {
+            background-color: var(--color-primario);
+            color: white;
+            padding: 10px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            height: 50px;
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            height: 30px;
+            width: auto;
+        }
+        
+        .search-bar {
+            flex-grow: 1;
+            margin: 0 20px;
+            position: relative;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar input:focus {
+            outline: none;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+        
+        .search-bar button {
+            position: absolute;
+            right: 8px;
+            top: 6px;
+            background: var(--color-secundario);
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar button:hover {
+            background: #ff9d2f;
+            transform: scale(1.05);
+        }
+        
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-icon {
+            margin-left: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .header-icon div {
+            font-size: 1.4rem;
+            margin-bottom: 2px;
+            transition: transform 0.3s ease;
+        }
+        
+        .header-icon span {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .header-icon:hover div {
+            transform: scale(1.1);
+        }
+        
+        .header-icon:hover span {
+            color: var(--color-secundario);
+        }
+        
+        .header-icon::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-secundario);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .header-icon:hover::after {
+            width: 80%;
+        }
+        
+        /* Navegación */
+        nav {
+            background-color: var(--color-primario);
+            padding: 10px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            justify-content: space-between;
+        }
+        
+        .nav-item {
+            color: white;
+            padding: 8px 15px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-radius: 4px;
+        }
+        
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-secundario);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-item:hover::after {
+            width: 70%;
+        }
+        
+        /* Club de beneficios */
+        .club-banner {
+            background-color: var(--color-primario);
+            color: white;
+            padding: 15px 0;
+            margin-top: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .club-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+        
+        .club-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+        
+        .club-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .club-logo {
+            margin-right: 15px;
+            font-size: 1.6rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .register-button {
+            background-color: var(--color-secundario);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .register-button:hover {
+            background-color: #ff9d2f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        /* Sección del carrusel con fondo especial */
+        .carousel-section {
+            background: linear-gradient(135deg, #8e44ad, #3498db, #ff7e5f); /* Degradado colorido */
+            padding: 20px 0;
+            position: relative;
+            overflow: hidden;
+            max-width: 100%;
+            width: 100%;
+        }
+        
+        /* Carrusel principal */
+        .main-carousel {
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .main-carousel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            padding-top: calc(145 / 744 * 100%); /* Mantiene exactamente la proporción 744:145 */
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+            border-radius: 10px;
+            overflow: hidden;
+            transform: scale(1.05);
+        }
+        
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 1;
+            transform: scale(1);
+        }
+        
+        .carousel-slide img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Cambiado a contain para que no se recorte la imagen */
+            transition: transform 5s ease;
+        }
+        
+        .carousel-slide.active img {
+            transform: scale(1.03); /* Efecto de zoom suave durante la visualización */
+        }
+
+        /* Botones de navegación */
+        .carousel-prev, .carousel-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.7);
+            color: var(--color-primario);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .carousel-prev {
+            left: 15px;
+        }
+        
+        .carousel-next {
+            right: 15px;
+        }
+        
+        .carousel-prev:hover, .carousel-next:hover {
+            background-color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Indicadores de posición */
+        .carousel-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+        
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--color-primario);
+        }
+        
+        .dot.active {
+            background-color: var(--color-primario);
+            transform: scale(1.2);
+        }
+        
+        /* Sección de PayPal */
+        .paypal-outer-container {
+            max-width: 1200px; /* Mismo ancho que el carrusel y la sección de categorías */
+            margin: 20px auto;
+            padding: 0 20px;
+            background: none; /* Sin fondo de color */
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .paypal-container {
+            width: 100%;
+            display: block;
+            position: relative;
+            /* Proporción de aspecto para mantener 809:98 (según las dimensiones de la imagen) */
+            padding-bottom: calc(98 / 809 * 100%); /* Aspect ratio 809:98 */
+            overflow: hidden;
+            border-radius: 10px; /* Mismo radio que las otras secciones */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .paypal-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        /* Sección de categorías de mascotas */
+        .pet-categories-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 30px 20px;
+            position: relative;
+            background: linear-gradient(135deg, #0c0c2c, #111);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 35px;
+            color: white;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-secundario), #ff9d2f);
+            border-radius: 2px;
+        }
+        
+        .pet-categories-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 35px;
+            position: relative;
+            z-index: 1;
+            padding: 15px 0;
+        }
+        
+        .pet-category {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            width: 160px;
+        }
+        
+        .pet-category:hover {
+            transform: translateY(-8px);
+        }
+        
+        .pet-category-image {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: linear-gradient(135deg, #7339cc, #6a37a6);
+            border: 4px solid #7b4fc5;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3), 0 0 0 2px rgba(255,255,255,0.1);
+            margin-bottom: 18px;
+            transition: all 0.4s ease;
+        }
+        
+        .pet-category:hover .pet-category-image {
+            box-shadow: 0 12px 25px rgba(0,0,0,0.4), 0 0 0 4px rgba(255,255,255,0.2);
+            border-color: #8c62d8;
+        }
+        
+        .pet-category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .pet-category:hover .pet-category-image img {
+            transform: scale(1.08);
+        }
+        
+        .pet-category-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .pet-category:hover .pet-category-name {
+            color: var(--color-secundario);
+        }
+        
+        .pet-category-name::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background-color: var(--color-secundario);
+            transition: width 0.3s ease;
+        }
+        
+        .pet-category:hover .pet-category-name::after {
+            width: 70%;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--color-primario);
+            color: white;
+            padding: 60px 0 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-secundario), #ff9d2f, var(--color-secundario));
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--color-secundario);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--color-secundario);
+            transform: translateX(5px);
+        }
+        
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding: 20px 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 0.9rem;
+            color: #b0b0b0;
+        }
+        
+        /* Servicios destacados */
+        .services-section {
+            background-color: #111;
+            padding: 40px 0;
+            margin: 30px 0;
+        }
+        
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            display: block;
+            text-decoration: none;
+        }
+        
+        .service-image {
+            width: 100%;
+            height: 0;
+            padding-bottom: 40%; /* Proporción aproximada 968:384 */
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .service-image img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .service-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 500;
+            width: 100%;
+            text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.7);
+        }
+        
+        .service-name {
+            color: white;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+        
+        /* Sección para etapas de vida de mascotas */
+        .pet-life-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            position: relative;
+            color: white;
+        }
+        
+        .pet-life-section h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .pet-life-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        
+        .pet-life-card {
+            width: calc(50% - 10px);
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            background-color: white;
+        }
+        
+        .pet-life-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .pet-life-image {
+            width: 100%;
+            height: 0;
+            padding-bottom: calc(97 / 392 * 100%); /* Proporción exacta 392:97 según las dimensiones requeridas */
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pet-life-image img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Mantiene la proporción sin recortes */
+        }
+        
+        .pet-life-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 30px;
+        }
+        
+        .pet-life-title {
+            font-size: 0.9rem;
+            color: white;
+            margin-bottom: 0;
+            line-height: 1;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        
+        .pet-life-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8), 0 0 5px rgba(0,0,0,0.5);
+            line-height: 1.1;
+        }
+        
+        .pet-life-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 15px;
+            color: #333;
+            background-color: #f5f5f5;
+            text-decoration: none;
+            border-top: 1px solid #eee;
+        }
+        
+        .pet-life-link span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .pet-life-link span:last-child {
+            color: #0066cc;
+        }
+        
+        @media (max-width: 768px) {
+            .pet-life-card {
+                width: 100%;
+            }
+        }
+        
+        /* Sección de promociones con imágenes */
+        .promo-images-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .promo-images-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .promo-image-wrapper {
+            width: 100%;
+            position: relative;
+            margin-bottom: 0;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .promo-image-container {
+            width: 100%;
+            position: relative;
+            padding-bottom: 22%; /* Proporción para banners horizontales como ProPlan */
+            overflow: visible;
+            background: none; /* Sin fondo */
+        }
+        
+        .promo-image-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+            border-radius: 0; /* Sin bordes redondeados */
+            box-shadow: none; /* Sin sombra */
+        }
+        
+        .promo-image-wrapper:hover img {
+            transform: scale(1.01); /* Ligero efecto de zoom al pasar el ratón */
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .search-bar {
+                order: 3;
+                margin: 10px 0;
+                width: 100%;
+            }
+            
+            .carousel-content {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="#home">
+                    <img src="pawStore.png" alt="Paw Store Logo" class="logo-icon">
+                    <img src="pawStoreLetra.png" alt="Paw Store" class="logo-text">
+                </a>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar productos, marcas y más...">
+                <button>🔍</button>
+            </div>
+            
+            <div class="header-icons">
+                <div class="header-icon">
+                    <div>❓</div>
+                    <span>Ayuda</span>
+                </div>
+                <div class="header-icon">
+                    <div>📍</div>
+                    <span>Ubicación</span>
+                </div>
+                <div class="header-icon">
+                    <div>🛒</div>
+                    <span>Carrito</span>
+                </div>
+                <div class="header-icon">
+                    <div>👤</div>
+                    <span>Mi cuenta</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navegación -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-item">Perros 🐶</div>
+            <div class="nav-item">Gatos 🐱</div>
+            <div class="nav-item">Accesorios ⚾</div>
+            <div class="nav-item">Alimentos Premium 🥩</div>
+            <div class="nav-item">Juguetes 🧸</div>
+            <div class="nav-item">Cuidado e Higiene 🧼</div>
+            <div class="nav-item">Servicios Especiales ⭐</div>
+        </div>
+    </nav>
+    
+    <!-- Banner de Club -->
+    <div class="club-banner">
+        <div class="club-container">
+            <div class="club-info">
+                <div class="club-logo">🐾</div>
+                <div>¡Ahorra todo el año! Beneficios y descuentos en tienda y en línea.</div>
+            </div>
+            <button class="register-button">Registrate gratis →</button>
+        </div>
+    </div>
+    
+    <!-- Sección del carrusel con fondo especial -->
+    <section class="carousel-section">
+        <!-- Carrusel principal -->
+        <div class="main-carousel">
+            <div class="carousel-container">
+                <div class="carousel-slide active">
+                    <img src="images/TIER.jpg" alt="Imagen 1">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/CREDELIO.jpg" alt="Imagen 2">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/NAKED.jpg" alt="Imagen 3">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/RASCADORES.jpg" alt="Imagen 4">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/ROPA.jpg" alt="Imagen 5">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/ARENAS.jpg" alt="Imagen 6">
+                </div>
+                
+                <!-- Botones de navegación -->
+                <button class="carousel-prev">&#10094;</button>
+                <button class="carousel-next">&#10095;</button>
+                
+                <!-- Indicadores de posición -->
+                <div class="carousel-dots">
+                    <span class="dot active" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                    <span class="dot" onclick="currentSlide(4)"></span>
+                    <span class="dot" onclick="currentSlide(5)"></span>
+                    <span class="dot" onclick="currentSlide(6)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Banner de PayPal con mismo ancho que el carrusel y la sección de categorías -->
+    <section class="paypal-outer-container">
+        <div class="paypal-container">
+            <img src="images/paypal.jpg" alt="PayPal - Compra segura" class="paypal-image">
+        </div>
+    </section>
+    
+    <!-- Categorías de mascotas -->
+    <section class="pet-categories-section">
+        <h2 class="section-title">¿Para quién comprarás hoy?</h2>
+        <div class="pet-categories-container">
+            <div class="pet-category">
+                <div class="pet-category-image">
+                    <img src="images/perros.png" alt="Perros">
+                </div>
+                <span class="pet-category-name">Perros</span>
+            </div>
+            
+            <div class="pet-category">
+                <div class="pet-category-image">
+                    <img src="images/gatos.png" alt="Gatos">
+                </div>
+                <span class="pet-category-name">Gatos</span>
+            </div>
+            
+            <div class="pet-category">
+                <div class="pet-category-image">
+                    <img src="images/mamiferos.png" alt="Mamíferos">
+                </div>
+                <span class="pet-category-name">Mamíferos</span>
+            </div>
+            
+            <div class="pet-category">
+                <div class="pet-category-image">
+                    <img src="images/aves.png" alt="Aves">
+                </div>
+                <span class="pet-category-name">Aves</span>
+            </div>
+            
+            <div class="pet-category">
+                <div class="pet-category-image">
+                    <img src="images/peces.png" alt="Peces">
+                </div>
+                <span class="pet-category-name">Peces</span>
+            </div>
+            
+            <div class="pet-category">
+                <div class="pet-category-image">
+                    <img src="images/reptiles.png" alt="Reptiles">
+                </div>
+                <span class="pet-category-name">Reptiles</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="promo-images-section">
+        <div class="promo-images-container">
+            <!-- Imagen 1: Raza de tu perro -->
+            <a href="#Razas" class="promo-image-wrapper">
+                <div class="promo-image-container">
+                    <img src="images/loyaltyClub.png" alt="Loyalty Club">
+                </div>
+            </a>
+            
+    </section>
+    
+    <!-- Servicios principales -->
+    <section class="services-section">
+        <div class="services-container">
+            <h2 style="color: white; font-size: 2rem; margin-bottom: 20px;">Nuestros Servicios</h2>
+            <div class="services-grid">
+                <a href="#TiendaOnline" class="service-card">
+                    <div class="service-image">
+                        <img src="images/tienda.jpg" alt="Tienda Online">
+                    </div>
+                    <div class="service-name">Tienda Online</div>
+                </a>
+                
+                <a href="#DietasEspecializadas" class="service-card">
+                    <div class="service-image">
+                        <img src="images/dietas.jpg" alt="Dietas Especializadas">
+                    </div>
+                    <div class="service-name">Dietas Especializadas</div>
+                </a>
+            
+            <a href="#Envios" class="service-card">
+                <div class="service-image">
+                    <img src="images/envios.jpg" alt="Envíos a domicilio">
+                </div>
+                <div class="service-name">Envíos a domicilio</div>
+            </a>
+            
+            <a href="#Ofertas" class="service-card">
+                <div class="service-image">
+                    <img src="images/ofertas.jpg" alt="Ofertas y Descuentos Especiales">
+                </div>
+                <div class="service-name">Ofertas y Descuentos Especiales</div>
+            </a>
+            
+            <a href="#RegistroRUAC" class="service-card">
+                <div class="service-image">
+                    <img src="images/registroRUAC.jpg" alt="Asesoría para el registro en el RUAC">
+                </div>
+                <div class="service-name">Asesoría para el registro en el RUAC</div>
+            </a>
+            
+            <a href="#ServiciosFunerarios" class="service-card">
+                <div class="service-image">
+                    <img src="images/servicioFunebre.jpg" alt="Servicios funerarios">
+                </div>
+                <div class="service-name">Servicios funerarios</div>
+            </a>
+        </div>
+        </div>
+    </section>
+    
+    <!-- Sección para etapas de vida de mascotas -->
+    <section class="pet-life-section">
+        <h2>Para la etapa de vida de tu mascota</h2>
+        <div class="pet-life-cards">
+            <!-- Tarjeta Cachorrito -->
+            <a href="#Cachorrito" class="pet-life-card">
+                <div class="pet-life-image">
+                    <img src="images/banner-cachorritos.webp" alt="Tienda para cachorrito">
+                    <div class="pet-life-overlay">
+                    </div>
+                </div>
+                <div class="pet-life-link">
+                    <span>Cachorrito</span>
+                    <span>Ver productos →</span>
+                </div>
+            </a>
+            
+            <!-- Tarjeta Gatito -->
+            <a href="#Gatito" class="pet-life-card">
+                <div class="pet-life-image">
+                    <img src="images/banner-gatito.webp" alt="Tienda para gatito">
+                    <div class="pet-life-overlay">
+                    </div>
+                </div>
+                <div class="pet-life-link">
+                    <span>Gatito</span>
+                    <span>Ver productos →</span>
+                </div>
+            </a>
+        </div>
+    </section>
+    
+    <!-- Sección de imágenes promocionales - Banners sueltos sin cajas -->
+    <section class="promo-images-section">
+        <div class="promo-images-container">
+            <h2 style="color: white; font-size: 2rem; margin-bottom: 20px;">Aprende más</h2>
+
+            <!-- Imagen 1: Nutrición -->
+            <a href="#Nutricion" class="promo-image-wrapper">
+                <div class="promo-image-container">
+                    <img src="images/aprendeDieta.webp" alt="Aprende sobre dietas especializadas">
+                </div>
+            
+            <!-- Imagen 3: Servicios Funerarios -->
+            <a href="#Funerarios" class="promo-image-wrapper">
+                <div class="promo-image-container">
+                    <img src="images/Funerarios.png" alt="Servicios funerarios para mascotas">
+                </div>
+            </a>
+
+                        <!-- Imagen 2: ProPlan -->
+            <a href="#ProPlan" class="promo-image-wrapper">
+                <div class="promo-image-container">
+                    <img src="images/proPlan.avif" alt="ProPlan LiveClear - Reduce los alérgenos en los gatos">
+                </div>
+            </a>
+            
+
+            </a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Acerca de nosotros</h3>
+                <ul>
+                    <li><a href="#">Nuestra Misión</a></li>
+                    <li><a href="#">Nuestra Visión</a></li>
+                    <li><a href="#">Historia</a></li>
+                    <li><a href="#">Responsabilidad Social</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Servicios</h3>
+                <ul>
+                    <li><a href="#">Tienda en línea</a></li>
+                    <li><a href="#">Diseño de dietas</a></li>
+                    <li><a href="#">Pedidos recurrentes</a></li>
+                    <li><a href="#">Asesoría RUAC</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Ayuda</h3>
+                <ul>
+                    <li><a href="#">Preguntas Frecuentes</a></li>
+                    <li><a href="#">Términos y Condiciones</a></li>
+                    <li><a href="#">Políticas de Privacidad</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Síguenos</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Paw Store. Todos los derechos reservados.</p>
+            <p>"Todo lo que tu mascota necesita, en un solo lugar."</p>
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidad del carrusel
+        let slideIndex = 1;
+        let slideInterval;
+        
+        // Inicializar el carrusel al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            showSlides(slideIndex);
+            startAutoSlide();
+            
+            // Agregar eventos a los botones de navegación
+            document.querySelector('.carousel-prev').addEventListener('click', function() {
+                plusSlides(-1);
+            });
+            
+            document.querySelector('.carousel-next').addEventListener('click', function() {
+                plusSlides(1);
+            });
+            
+            // Detener el carrusel cuando el mouse está sobre él
+            document.querySelector('.main-carousel').addEventListener('mouseenter', function() {
+                clearInterval(slideInterval);
+            });
+            
+            // Reiniciar el carrusel cuando el mouse sale
+            document.querySelector('.main-carousel').addEventListener('mouseleave', function() {
+                startAutoSlide();
+            });
+            
+            // Animaciones para categorías de mascotas
+            const categories = document.querySelectorAll('.pet-category');
+            categories.forEach(category => {
+                category.addEventListener('mouseenter', function() {
+                    this.querySelector('.pet-category-image').style.transform = 'scale(1.05)';
+                });
+                
+                category.addEventListener('mouseleave', function() {
+                    this.querySelector('.pet-category-image').style.transform = '';
+                });
+            });
+            
+            // Animaciones para iconos del encabezado
+            const headerIcons = document.querySelectorAll('.header-icon');
+            headerIcons.forEach(icon => {
+                icon.addEventListener('mouseenter', function() {
+                    this.querySelector('div').style.transform = 'scale(1.2)';
+                    this.querySelector('span').style.color = 'var(--color-secundario)';
+                });
+                
+                icon.addEventListener('mouseleave', function() {
+                    this.querySelector('div').style.transform = '';
+                    this.querySelector('span').style.color = '';
+                });
+            });
+            
+            // Efecto de hover para elementos del menú
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+        });
+        
+        // Función para avanzar o retroceder slides
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+            resetAutoSlide();
+        }
+        
+        // Función para mostrar un slide específico
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+            resetAutoSlide();
+        }
+        
+        // Función para mostrar el slide actual
+        function showSlides(n) {
+            let i;
+            let slides = document.querySelectorAll('.carousel-slide');
+            let dots = document.querySelectorAll('.dot');
+            
+            // Ajustar el índice si está fuera de rango
+            if (n > slides.length) {
+                slideIndex = 1;
+            }
+            if (n < 1) {
+                slideIndex = slides.length;
+            }
+            
+            // Ocultar todos los slides
+            for (i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+                slides[i].style.zIndex = 0;
+            }
+            
+            // Desactivar todos los indicadores
+            for (i = 0; i < dots.length; i++) {
+                dots[i].classList.remove('active');
+            }
+            
+            // Mostrar el slide actual y activar su indicador
+            slides[slideIndex - 1].classList.add('active');
+            slides[slideIndex - 1].style.zIndex = 1;
+            dots[slideIndex - 1].classList.add('active');
+        }
+        
+        // Función para iniciar el cambio automático
+        function startAutoSlide() {
+            slideInterval = setInterval(function() {
+                plusSlides(1);
+            }, 5000); // Cambiar slide cada 5 segundos
+        }
+        
+        // Función para reiniciar el temporizador cuando hay interacción manual
+        function resetAutoSlide() {
+            clearInterval(slideInterval);
+            startAutoSlide();
+        }
+    </script>
+</body>
+</html>
